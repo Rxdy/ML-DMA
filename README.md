@@ -36,7 +36,7 @@ Projet iRUP Alternance : ALVES Rudy, ANTHONY Josselin, BENASSIE Noé, TAVERNIER 
     │   ├── raw/              données sources téléchargées, jamais modifiées
     │   ├── processed/        tableaux produits par les scripts (CSV)
     │   └── figures/          graphiques produits par les scripts (PNG)
-    ├── scripts/              01 à 14, à exécuter dans l'ordre
+    ├── scripts/              01 à 15, à exécuter dans l'ordre
     ├── notebooks/            notebook Colab / Jupyter qui rejoue tout
     ├── docs/                 synthèses écrites (supervisé, clustering)
     ├── presentation/         diaporama de 30 minutes (source Marp, PowerPoint, PDF)
@@ -51,6 +51,7 @@ Les scripts sont numérotés et chacun lit la sortie du précédent : on peut en
 | Préparer | 02 à 05, 07 | Profil de traitement (k-means), jointures, variables d'historique, corrélations, découpage train/test |
 | Prédire et évaluer | 06, 08 à 11 | Modèles, test du revenu médian, pipeline avec validation croisée, détail des métriques, analyse des erreurs (carte comprise) |
 | Segmenter | 12 à 14 | Variables, coude et silhouette, 4 groupes, PCA, clustering hiérarchique, DBSCAN |
+| Consolider | 15 | Un seul tableau (département × enquête) assemblé depuis `data/raw/`, en CSV et au format Orange |
 
 ## Lancer le projet
 
@@ -89,7 +90,8 @@ Python 3.10 ou plus récent est requis. `make` seul affiche la liste des command
 | `make analyses-profils` | 13 | Corrélations, PCA (PC1, PC2, PC3), silhouette par département, robustesse |
 | `make autres-methodes` | 14 | Clustering hiérarchique (dendrogramme) et DBSCAN |
 | `make non-supervise` | 12 à 14 | Volet clustering complet |
-| `make all` | 01 à 14 | Rejoue tout le projet |
+| `make consolide` | 15 | Jeu consolidé : `data/processed/jeu_consolide.csv` et `.tab` (Orange) |
+| `make all` | 01 à 15 | Rejoue tout le projet |
 
 ## Modifier la présentation
 

@@ -7,7 +7,7 @@ RUN := cd dechets && $(PY)
 
 .DEFAULT_GOAL := aide
 .PHONY: aide installer verifier-env explorer clustering preparation correlation decoupage modeles revenu \
-        pipeline details erreurs supervise profils analyses-profils autres-methodes non-supervise all
+        pipeline details erreurs supervise profils analyses-profils autres-methodes non-supervise consolide all
 
 aide: ## Affiche cette aide
 	@echo "Commandes disponibles :"
@@ -69,4 +69,7 @@ autres-methodes: profils ## 14 - Clustering hiérarchique (dendrogramme) et DBSC
 
 non-supervise: analyses-profils autres-methodes ## Le volet non supervisé complet (12 à 14)
 
-all: explorer correlation modeles revenu supervise non-supervise ## Rejoue tout le projet, de 01 à 14
+consolide: clustering ## 15 - Jeu de données consolidé (CSV et format Orange)
+	$(RUN) scripts/15_jeu_consolide.py
+
+all: explorer correlation modeles revenu supervise non-supervise consolide ## Rejoue tout le projet, de 01 à 15
